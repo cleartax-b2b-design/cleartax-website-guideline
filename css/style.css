@@ -1241,6 +1241,9 @@ main{margin-left:var(--sidebar-w);margin-right:var(--toc-w);padding:64px 80px 14
 #illu-live .illu-tile{aspect-ratio:16/9;padding:0;}
 #illu-live .illu-tile img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;}
 
+/* Pattern, Line patterns: larger tiles (five per row at full width) so the fine strokes read clearly. */
+#pattern-line .illu-grid{grid-template-columns:repeat(auto-fill,minmax(max(230px,calc((100% - 80px) / 5)),1fr));}
+
 /* Pattern page: hover a style to download that pattern on its own, without the hero copy. */
 .pat-fig{position:relative;}
 .pat-fig .pat-dl{bottom:16px;white-space:nowrap;}
