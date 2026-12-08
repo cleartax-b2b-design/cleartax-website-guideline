@@ -1237,6 +1237,10 @@ main{margin-left:var(--sidebar-w);margin-right:var(--toc-w);padding:64px 80px 14
 .illu-tile .illu-dl{bottom:10px;white-space:nowrap;}
 .illu-tile:hover .illu-dl,.illu-tile .illu-dl:focus-visible{opacity:1;transform:translate(-50%,0);}
 
+/* Illustrations, Live: 16:9 cards to match the artwork; the image fills the card (cropped if not 16:9). */
+#illu-live .illu-tile{aspect-ratio:16/9;padding:0;}
+#illu-live .illu-tile img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;}
+
 /* Pattern page: hover a style to download that pattern on its own, without the hero copy. */
 .pat-fig{position:relative;}
 .pat-fig .pat-dl{bottom:16px;white-space:nowrap;}
