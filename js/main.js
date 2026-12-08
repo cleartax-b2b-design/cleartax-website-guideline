@@ -168,7 +168,7 @@ function buildToc(slug) {
 
   list.innerHTML = '';
   tocBlocks = Array.from(view.querySelectorAll('.doc-block[id]'))
-    .filter((b) => b.querySelector('h2'));
+    .filter((b) => !b.hidden && b.querySelector('h2'));
 
   // A single-heading page doesn't need a table of contents.
   if (tocBlocks.length < 2) { toc.hidden = true; tocLinks = []; return; }
@@ -717,4 +717,18 @@ document.addEventListener('click', (e) => {
   const on = sec.classList.toggle('grids-on');
   t.setAttribute('aria-pressed', on ? 'true' : 'false');
   t.classList.toggle('is-active', on);
+});
+
+/* Illustrations: a Live tile's Download also fetches the Elements SVG of the same number. */
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('.illu-dl[data-pair]');
+  if (!a) return;
+  setTimeout(() => {
+    const p = document.createElement('a');
+    p.href = a.dataset.pair;
+    p.download = a.dataset.pairName || '';
+    document.body.appendChild(p);
+    p.click();
+    p.remove();
+  }, 400);
 });
